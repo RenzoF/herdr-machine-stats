@@ -85,7 +85,11 @@ needs_app = pytest.mark.skipif(
 
 @needs_node
 def test_node_suite():
-    done = subprocess.run(["node", "--test", "tests/js/"], cwd=ROOT,
+    # Node 26 no longer runs the files in a directory given to --test, so
+    # name them (a sorted glob works on Node 22 and 26).
+    files = sorted((ROOT / "tests" / "js").glob("*.test.mjs"))
+    assert files, "no node test files found in tests/js"
+    done = subprocess.run(["node", "--test", *map(str, files)], cwd=ROOT,
                           capture_output=True, text=True, timeout=120)
     assert done.returncode == 0, done.stdout + done.stderr
 
