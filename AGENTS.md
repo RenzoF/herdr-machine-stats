@@ -24,3 +24,11 @@ deploy of itself to those machines.
   with a scratch `HERDR_APP_HOME` and `HC_SESSION`: never the live core.
 - Reads are read-only. The only thing ever written to another machine is
   this plugin, by an explicit deploy. The pipeline card only GETs a URL.
+
+## Herdr's own docs first
+
+Herdr's own docs come first. Read them before changing or diagnosing
+anything that talks to Herdr. On the machine running the Herdr app, its own
+`~/.config/herdr-app/AGENTS.md`, `herdr.d.ts`, `gpui-kit.d.ts`,
+`herdr-app --skill` and `herdr-app commands` come first. Use `hc --skill`
+for herdr-core.
